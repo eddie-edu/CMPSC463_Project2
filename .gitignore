@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editors / IDEs
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+__MACOSX/
+
+# Streamlit local secrets
+.streamlit/secrets.toml
