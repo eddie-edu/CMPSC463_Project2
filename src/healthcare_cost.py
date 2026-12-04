@@ -9,7 +9,6 @@
 import heapq
 import json
 import math
-from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -39,29 +38,28 @@ def estimate_patient_cost(price, copay, deductible_remaining, coinsurance):
     return round(deductible_paid + copay_paid + remaining * coinsurance, 2)
 
 
-def _earliest_feasible_slot(slots, patient, service, travel_minutes):
-    # Find the first clinic slot allowing travel AND the full visit in one window.
+def slot_fits(slot, patient, service, travel_minutes):
+    # Can the patient travel to this slot AND finish the visit in one window?
+    # Returns (departure, finish) datetimes, or None if the slot is not usable.
+    if slot["service"] != service or slot["booked"] >= slot["capacity"]:
+        return None
     earliest_departure = datetime.fromisoformat(patient["earliest_departure"])
-    for slot in slots:  # Already sorted by (start time, slot ID)
-        if slot["service"] != service or slot["booked"] >= slot["capacity"]:
-            continue
-        starts = datetime.fromisoformat(slot["start"])
-        departure = starts - timedelta(minutes=travel_minutes)
-        finishes = starts + timedelta(minutes=slot["duration_minutes"])
-        if departure < earliest_departure:
-            continue
-        if any(datetime.fromisoformat(window["start"]) <= departure
-               and finishes <= datetime.fromisoformat(window["end"])
-               for window in patient["availability_windows"]):
-            return slot, departure, finishes
+    starts = datetime.fromisoformat(slot["start"])
+    departure = starts - timedelta(minutes=travel_minutes)
+    finishes = starts + timedelta(minutes=slot["duration_minutes"])
+    if departure < earliest_departure:
+        return None
+    if any(datetime.fromisoformat(window["start"]) <= departure
+           and finishes <= datetime.fromisoformat(window["end"])
+           for window in patient["availability_windows"]):
+        return departure, finishes
     return None
 
 
-def eligible_clinics(data, patient_id, max_miles=40):
-    # Clinics matching service, insurance, travel cap, and a feasible slot.
-
-    # A clinic over the patient's budget is *not* hidden; it is flagged so the
-    # patient can compare its cost instead of silently losing the option.
+def feasible_slot_options(data, patient_id, max_miles=40):
+    # EVERY feasible slot for the patient (service, insurance, travel cap, and
+    # time window), in (start time, slot ID) order. Used by eligible_clinics
+    # below and by the batch allocation module, which needs all slots.
 
     if max_miles <= 0:
         raise ValueError("Maximum travel distance must be positive")
@@ -75,12 +73,11 @@ def eligible_clinics(data, patient_id, max_miles=40):
     graph = build_graph(data)
     miles, _ = dijkstra(graph, patient["start_town"], "miles")
     minutes, _ = dijkstra(graph, patient["start_town"], "minutes")
-    slots_by_clinic = defaultdict(list)
-    for slot in sorted(data["slots"], key=lambda s: (s["start"], s["id"])):
-        slots_by_clinic[slot["clinic_id"]].append(slot)
+    clinics = {clinic["id"]: clinic for clinic in data["clinics"]}
 
     choices = []
-    for clinic in data["clinics"]:
+    for slot in sorted(data["slots"], key=lambda s: (s["start"], s["id"])):
+        clinic = clinics[slot["clinic_id"]]
         town = clinic["town"]
         if patient["requested_service"] not in clinic["services"]:
             continue
@@ -89,13 +86,10 @@ def eligible_clinics(data, patient_id, max_miles=40):
         if not math.isfinite(miles[town]) or miles[town] > max_miles:
             continue
 
-        found = _earliest_feasible_slot(
-            slots_by_clinic[clinic["id"]], patient,
-            patient["requested_service"], minutes[town]
-        )
+        found = slot_fits(slot, patient, patient["requested_service"], minutes[town])
         if found is None:
             continue
-        slot, departure, finishes = found
+        departure, finishes = found
         cost = estimate_patient_cost(
             clinic["service_prices"][patient["requested_service"]],
             plan["copay"], patient["deductible_remaining"], plan["coinsurance"]
@@ -116,6 +110,20 @@ def eligible_clinics(data, patient_id, max_miles=40):
     return choices
 
 
+def eligible_clinics(data, patient_id, max_miles=40):
+    # Clinics matching service, insurance, travel cap, and a feasible slot,
+    # each represented by its EARLIEST feasible slot.
+
+    # A clinic over the patient's budget is *not* hidden; it is flagged so the
+    # patient can compare its cost instead of silently losing the option.
+
+    earliest = {}
+    for option in feasible_slot_options(data, patient_id, max_miles):
+        earliest.setdefault(option["clinic_id"], option)  # options are time-sorted
+    order = {clinic["id"]: i for i, clinic in enumerate(data["clinics"])}
+    return sorted(earliest.values(), key=lambda option: order[option["clinic_id"]])
+
+
 def _validated_weights(weights):
     if len(weights) != 3 or any(not math.isfinite(w) or w < 0 for w in weights):
         raise ValueError("Provide three nonnegative weights: cost, distance, wait")
@@ -134,26 +142,21 @@ def top_k_clinics(candidates, k, score_field="weighted_score"):
     )
 
 
-def compare_rankings(data, patient_id, k=3, max_miles=40, weights=DEFAULT_WEIGHTS):
-    # Weighted, cost-only, and distance-only top-k results on the SAME clinics.
+def score_options(options, max_miles, weights=DEFAULT_WEIGHTS):
+    # Add weighted_score (and its three parts) to each option, in place.
 
-    # All three lists are restricted to clinics that accept insurance and have a
-    # feasible appointment. Smaller scores are better. Cost is normalized by the
-    # larger of the candidate maximum and the patient's budget, distance by the
-    # travel cap, and wait by the longest candidate wait (with a minimum of 1 h).
+    # Smaller scores are better. Cost is normalized by the larger of the
+    # candidate maximum and the patient's budget, distance by the travel cap,
+    # and wait by the longest candidate wait (with a minimum of 1 h). Because
+    # of this normalization, scores compare options for ONE patient only.
 
-    if k < 1:
-        raise ValueError("k must be at least 1")
+    if not options:
+        return options
     cost_weight, distance_weight, wait_weight = _validated_weights(weights)
-    choices = eligible_clinics(data, patient_id, max_miles)
-    if not choices:
-        return {"eligible_count": 0, "weighted": [], "cost_only": [],
-                "distance_only": [], "weights": (cost_weight, distance_weight, wait_weight)}
-
-    largest_cost = max(max(c["estimated_cost"] for c in choices),
-                       max(c["budget"] for c in choices), 1)
-    largest_wait = max(max(c["wait_hours"] for c in choices), 1)
-    for clinic in choices:
+    largest_cost = max(max(c["estimated_cost"] for c in options),
+                       max(c["budget"] for c in options), 1)
+    largest_wait = max(max(c["wait_hours"] for c in options), 1)
+    for clinic in options:
         cost_score = clinic["estimated_cost"] / largest_cost
         distance_score = clinic["distance_miles"] / max_miles
         wait_score = clinic["wait_hours"] / largest_wait
@@ -163,13 +166,30 @@ def compare_rankings(data, patient_id, k=3, max_miles=40, weights=DEFAULT_WEIGHT
         clinic["cost_score"] = cost_score
         clinic["distance_score"] = distance_score
         clinic["wait_score"] = wait_score
+    return options
 
+
+def compare_rankings(data, patient_id, k=3, max_miles=40, weights=DEFAULT_WEIGHTS):
+    # Weighted, cost-only, and distance-only top-k results on the SAME clinics.
+
+    # All three lists are restricted to clinics that accept insurance and have a
+    # feasible appointment. Scoring is done by score_options above.
+
+    if k < 1:
+        raise ValueError("k must be at least 1")
+    weights = _validated_weights(weights)
+    choices = eligible_clinics(data, patient_id, max_miles)
+    if not choices:
+        return {"eligible_count": 0, "weighted": [], "cost_only": [],
+                "distance_only": [], "weights": weights}
+
+    score_options(choices, max_miles, weights)
     return {
         "eligible_count": len(choices),
         "weighted": top_k_clinics(choices, k, "weighted_score"),
         "cost_only": top_k_clinics(choices, k, "estimated_cost"),
         "distance_only": top_k_clinics(choices, k, "distance_miles"),
-        "weights": (cost_weight, distance_weight, wait_weight)
+        "weights": weights
     }
 
 

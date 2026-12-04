@@ -3,7 +3,12 @@
 import copy
 import json
 import unittest
+import sys
 from pathlib import Path
+
+# Tests live in test/; the modules and dataset live in src/.
+SRC = Path(__file__).resolve().parents[1] / "src"
+sys.path.insert(0, str(SRC))
 
 from healthcare_analysis import (
     baseline_appointment,
@@ -17,7 +22,7 @@ from healthcare_analysis import (
 class TestHealthcareAnalysis(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = json.loads(Path(__file__).with_name('healthcare_dataset.json').read_text())
+        cls.data = json.loads((SRC / "healthcare_dataset.json").read_text())
 
     def test_baseline_can_pick_infeasible_travel(self):
         # Verify that ignoring travel can select an appointment the patient cannot attend

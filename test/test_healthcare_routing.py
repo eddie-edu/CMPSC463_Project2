@@ -4,7 +4,13 @@ import copy
 import json
 import math
 import unittest
+import sys
 from pathlib import Path
+
+# Tests live in test/; the modules and dataset live in src/.
+SRC = Path(__file__).resolve().parents[1] / "src"
+sys.path.insert(0, str(SRC))
+
 from healthcare_routing import (build_graph, dijkstra, bfs, get_path,
                                 earliest_appointment, compare_clinics)
 
@@ -12,7 +18,7 @@ from healthcare_routing import (build_graph, dijkstra, bfs, get_path,
 class TestHealthcareRouting(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = json.loads(Path(__file__).with_name('healthcare_dataset.json').read_text())
+        cls.data = json.loads((SRC / "healthcare_dataset.json").read_text())
 
     def test_seven_vertex_graph(self):
         # The seven-vertex graph used for manual verification

@@ -5,7 +5,12 @@
 import copy
 import json
 import unittest
+import sys
 from pathlib import Path
+
+# Tests live in test/; the modules and dataset live in src/.
+SRC = Path(__file__).resolve().parents[1] / "src"
+sys.path.insert(0, str(SRC))
 
 from healthcare_cost import (
     estimate_patient_cost, eligible_clinics, top_k_clinics,
@@ -17,7 +22,7 @@ class TestHealthcareCost(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = json.loads(
-            Path(__file__).with_name("healthcare_dataset.json").read_text(encoding="utf-8")
+            (SRC / "healthcare_dataset.json").read_text(encoding="utf-8")
         )
 
     def test_manual_cost_example(self):
