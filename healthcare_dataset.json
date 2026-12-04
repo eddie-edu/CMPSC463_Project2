@@ -1,0 +1,2008 @@
+{
+  "metadata": {
+    "description": "Synthetic healthcare provider finder testing data",
+    "fictional": true,
+    "seed": 463,
+    "coordinates_unit": "miles on a fictional grid",
+    "roads_bidirectional": true,
+    "travel_assumption": "one-way travel",
+    "availability_rule": "availability covers departure, travel, and full appointment",
+    "date_range": "2027-01-11 to 2027-01-15",
+    "urgency_scale": "1=low, 5=high",
+    "insurance_note": "simplified fictional plans, not actual insurance estimates"
+  },
+  "towns": [
+    {
+      "name": "Maple Hollow",
+      "x": 10,
+      "y": 10
+    },
+    {
+      "name": "Oak Ridge",
+      "x": 13,
+      "y": 12
+    },
+    {
+      "name": "Sumac Ridge",
+      "x": 17,
+      "y": 15
+    },
+    {
+      "name": "Hazel Run",
+      "x": 21,
+      "y": 18
+    },
+    {
+      "name": "Cedar Falls",
+      "x": 24,
+      "y": 22
+    },
+    {
+      "name": "Birch Landing",
+      "x": 35,
+      "y": 10
+    },
+    {
+      "name": "Elm Junction",
+      "x": 37,
+      "y": 20
+    },
+    {
+      "name": "Pine Crossing",
+      "x": 14,
+      "y": 20
+    },
+    {
+      "name": "Holly Springs",
+      "x": 18,
+      "y": 30
+    },
+    {
+      "name": "Dogwood Flats",
+      "x": 35,
+      "y": 28
+    },
+    {
+      "name": "Laurel Bend",
+      "x": 30,
+      "y": 36
+    },
+    {
+      "name": "Spruce Mills",
+      "x": 44,
+      "y": 30
+    },
+    {
+      "name": "Willow Creek",
+      "x": 47,
+      "y": 14
+    },
+    {
+      "name": "Rowan Ford",
+      "x": 50,
+      "y": 6
+    },
+    {
+      "name": "Linden Park",
+      "x": 58,
+      "y": 14
+    },
+    {
+      "name": "Hickory Gap",
+      "x": 54,
+      "y": 26
+    },
+    {
+      "name": "Ash Grove",
+      "x": 12,
+      "y": 40
+    },
+    {
+      "name": "Walnut Springs",
+      "x": 4,
+      "y": 48
+    },
+    {
+      "name": "Chestnut Run",
+      "x": 22,
+      "y": 48
+    },
+    {
+      "name": "Sycamore Heights",
+      "x": 38,
+      "y": 46
+    },
+    {
+      "name": "Poplar Point",
+      "x": 50,
+      "y": 42
+    },
+    {
+      "name": "Fern Valley",
+      "x": 28,
+      "y": 56
+    },
+    {
+      "name": "Juniper Bluff",
+      "x": 12,
+      "y": 58
+    },
+    {
+      "name": "Aspen Cove",
+      "x": 56,
+      "y": 54
+    },
+    {
+      "name": "Cypress Bend",
+      "x": 60,
+      "y": 46
+    }
+  ],
+  "roads": [
+    {
+      "from": "Maple Hollow",
+      "to": "Oak Ridge",
+      "class": "local",
+      "miles": 5,
+      "minutes": 12
+    },
+    {
+      "from": "Maple Hollow",
+      "to": "Sumac Ridge",
+      "class": "local",
+      "miles": 12,
+      "minutes": 29
+    },
+    {
+      "from": "Oak Ridge",
+      "to": "Sumac Ridge",
+      "class": "local",
+      "miles": 7,
+      "minutes": 17
+    },
+    {
+      "from": "Oak Ridge",
+      "to": "Hazel Run",
+      "class": "local",
+      "miles": 13,
+      "minutes": 31
+    },
+    {
+      "from": "Sumac Ridge",
+      "to": "Hazel Run",
+      "class": "local",
+      "miles": 7,
+      "minutes": 17
+    },
+    {
+      "from": "Hazel Run",
+      "to": "Cedar Falls",
+      "class": "local",
+      "miles": 7,
+      "minutes": 17
+    },
+    {
+      "from": "Hazel Run",
+      "to": "Pine Crossing",
+      "class": "local",
+      "miles": 10,
+      "minutes": 24
+    },
+    {
+      "from": "Hazel Run",
+      "to": "Holly Springs",
+      "class": "local",
+      "miles": 17,
+      "minutes": 41
+    },
+    {
+      "from": "Cedar Falls",
+      "to": "Pine Crossing",
+      "class": "local",
+      "miles": 14,
+      "minutes": 34
+    },
+    {
+      "from": "Cedar Falls",
+      "to": "Holly Springs",
+      "class": "local",
+      "miles": 13,
+      "minutes": 31
+    },
+    {
+      "from": "Cedar Falls",
+      "to": "Dogwood Flats",
+      "class": "highway",
+      "miles": 15,
+      "minutes": 15
+    },
+    {
+      "from": "Birch Landing",
+      "to": "Elm Junction",
+      "class": "local",
+      "miles": 14,
+      "minutes": 34
+    },
+    {
+      "from": "Birch Landing",
+      "to": "Willow Creek",
+      "class": "highway",
+      "miles": 15,
+      "minutes": 15
+    },
+    {
+      "from": "Elm Junction",
+      "to": "Dogwood Flats",
+      "class": "local",
+      "miles": 11,
+      "minutes": 26
+    },
+    {
+      "from": "Elm Junction",
+      "to": "Spruce Mills",
+      "class": "highway",
+      "miles": 15,
+      "minutes": 15
+    },
+    {
+      "from": "Elm Junction",
+      "to": "Willow Creek",
+      "class": "local",
+      "miles": 16,
+      "minutes": 38
+    },
+    {
+      "from": "Pine Crossing",
+      "to": "Holly Springs",
+      "class": "local",
+      "miles": 15,
+      "minutes": 36
+    },
+    {
+      "from": "Holly Springs",
+      "to": "Ash Grove",
+      "class": "local",
+      "miles": 16,
+      "minutes": 38
+    },
+    {
+      "from": "Dogwood Flats",
+      "to": "Laurel Bend",
+      "class": "local",
+      "miles": 13,
+      "minutes": 31
+    },
+    {
+      "from": "Dogwood Flats",
+      "to": "Spruce Mills",
+      "class": "local",
+      "miles": 12,
+      "minutes": 29
+    },
+    {
+      "from": "Laurel Bend",
+      "to": "Sycamore Heights",
+      "class": "highway",
+      "miles": 15,
+      "minutes": 15
+    },
+    {
+      "from": "Spruce Mills",
+      "to": "Hickory Gap",
+      "class": "local",
+      "miles": 15,
+      "minutes": 36
+    },
+    {
+      "from": "Willow Creek",
+      "to": "Rowan Ford",
+      "class": "local",
+      "miles": 12,
+      "minutes": 29
+    },
+    {
+      "from": "Willow Creek",
+      "to": "Linden Park",
+      "class": "local",
+      "miles": 15,
+      "minutes": 36
+    },
+    {
+      "from": "Rowan Ford",
+      "to": "Linden Park",
+      "class": "local",
+      "miles": 15,
+      "minutes": 36
+    },
+    {
+      "from": "Linden Park",
+      "to": "Hickory Gap",
+      "class": "local",
+      "miles": 17,
+      "minutes": 41
+    },
+    {
+      "from": "Ash Grove",
+      "to": "Walnut Springs",
+      "class": "local",
+      "miles": 15,
+      "minutes": 36
+    },
+    {
+      "from": "Ash Grove",
+      "to": "Chestnut Run",
+      "class": "local",
+      "miles": 17,
+      "minutes": 41
+    },
+    {
+      "from": "Walnut Springs",
+      "to": "Juniper Bluff",
+      "class": "local",
+      "miles": 17,
+      "minutes": 41
+    },
+    {
+      "from": "Chestnut Run",
+      "to": "Fern Valley",
+      "class": "local",
+      "miles": 13,
+      "minutes": 31
+    },
+    {
+      "from": "Sycamore Heights",
+      "to": "Poplar Point",
+      "class": "local",
+      "miles": 17,
+      "minutes": 41
+    },
+    {
+      "from": "Aspen Cove",
+      "to": "Cypress Bend",
+      "class": "local",
+      "miles": 12,
+      "minutes": 29
+    },
+    {
+      "from": "Maple Hollow",
+      "to": "Birch Landing",
+      "class": "highway",
+      "miles": 29,
+      "minutes": 29
+    },
+    {
+      "from": "Laurel Bend",
+      "to": "Chestnut Run",
+      "class": "highway",
+      "miles": 17,
+      "minutes": 17
+    },
+    {
+      "from": "Hickory Gap",
+      "to": "Poplar Point",
+      "class": "highway",
+      "miles": 19,
+      "minutes": 19
+    },
+    {
+      "from": "Holly Springs",
+      "to": "Laurel Bend",
+      "class": "highway",
+      "miles": 16,
+      "minutes": 16
+    }
+  ],
+  "road_classes": {
+    "highway": {
+      "circuity": 1.15,
+      "mph": 60
+    },
+    "local": {
+      "circuity": 1.3,
+      "mph": 25
+    }
+  },
+  "local_radius": 13.0,
+  "services": [
+    "primary_care",
+    "dental_exam",
+    "physical_therapy"
+  ],
+  "clinics": [
+    {
+      "id": "C01",
+      "name": "Cedar Falls Health Center",
+      "town": "Cedar Falls",
+      "services": [
+        "primary_care",
+        "dental_exam"
+      ],
+      "service_prices": {
+        "primary_care": 130,
+        "dental_exam": 210
+      },
+      "accepted_plan_ids": [
+        "PLAN_A",
+        "PLAN_C"
+      ],
+      "daily_capacity": 3
+    },
+    {
+      "id": "C02",
+      "name": "Elm Junction Health Center",
+      "town": "Elm Junction",
+      "services": [
+        "primary_care",
+        "physical_therapy"
+      ],
+      "service_prices": {
+        "primary_care": 180,
+        "physical_therapy": 200
+      },
+      "accepted_plan_ids": [
+        "PLAN_A",
+        "PLAN_B"
+      ],
+      "daily_capacity": 3
+    },
+    {
+      "id": "C03",
+      "name": "Pine Crossing Health Center",
+      "town": "Pine Crossing",
+      "services": [
+        "dental_exam",
+        "physical_therapy"
+      ],
+      "service_prices": {
+        "dental_exam": 170,
+        "physical_therapy": 270
+      },
+      "accepted_plan_ids": [
+        "PLAN_B",
+        "PLAN_C"
+      ],
+      "daily_capacity": 2
+    },
+    {
+      "id": "C04",
+      "name": "Spruce Mills Health Center",
+      "town": "Spruce Mills",
+      "services": [
+        "primary_care",
+        "dental_exam",
+        "physical_therapy"
+      ],
+      "service_prices": {
+        "primary_care": 110,
+        "dental_exam": 160,
+        "physical_therapy": 260
+      },
+      "accepted_plan_ids": [
+        "PLAN_A",
+        "PLAN_B",
+        "PLAN_C"
+      ],
+      "daily_capacity": 3
+    },
+    {
+      "id": "C05",
+      "name": "Ash Grove Health Center",
+      "town": "Ash Grove",
+      "services": [
+        "primary_care",
+        "dental_exam"
+      ],
+      "service_prices": {
+        "primary_care": 130,
+        "dental_exam": 170
+      },
+      "accepted_plan_ids": [
+        "PLAN_A",
+        "PLAN_C"
+      ],
+      "daily_capacity": 2
+    },
+    {
+      "id": "C06",
+      "name": "Poplar Point Health Center",
+      "town": "Poplar Point",
+      "services": [
+        "primary_care",
+        "physical_therapy"
+      ],
+      "service_prices": {
+        "primary_care": 180,
+        "physical_therapy": 270
+      },
+      "accepted_plan_ids": [
+        "PLAN_B",
+        "PLAN_C"
+      ],
+      "daily_capacity": 3
+    },
+    {
+      "id": "C07",
+      "name": "Chestnut Run Health Center",
+      "town": "Chestnut Run",
+      "services": [
+        "primary_care",
+        "dental_exam",
+        "physical_therapy"
+      ],
+      "service_prices": {
+        "primary_care": 160,
+        "dental_exam": 180,
+        "physical_therapy": 200
+      },
+      "accepted_plan_ids": [
+        "PLAN_A",
+        "PLAN_B"
+      ],
+      "daily_capacity": 3
+    },
+    {
+      "id": "C08",
+      "name": "Willow Creek Health Center",
+      "town": "Willow Creek",
+      "services": [
+        "primary_care",
+        "dental_exam"
+      ],
+      "service_prices": {
+        "primary_care": 160,
+        "dental_exam": 160
+      },
+      "accepted_plan_ids": [
+        "PLAN_A",
+        "PLAN_B",
+        "PLAN_C"
+      ],
+      "daily_capacity": 3
+    },
+    {
+      "id": "C09",
+      "name": "Aspen Cove Health Center",
+      "town": "Aspen Cove",
+      "services": [
+        "primary_care",
+        "physical_therapy"
+      ],
+      "service_prices": {
+        "primary_care": 120,
+        "physical_therapy": 220
+      },
+      "accepted_plan_ids": [
+        "PLAN_A",
+        "PLAN_C"
+      ],
+      "daily_capacity": 2
+    }
+  ],
+  "insurance_plans": [
+    {
+      "id": "PLAN_A",
+      "name": "Maple Basic",
+      "copay": 25,
+      "deductible": 500,
+      "coinsurance": 0.2
+    },
+    {
+      "id": "PLAN_B",
+      "name": "Willow Plus",
+      "copay": 40,
+      "deductible": 1000,
+      "coinsurance": 0.15
+    },
+    {
+      "id": "PLAN_C",
+      "name": "Cedar Choice",
+      "copay": 20,
+      "deductible": 250,
+      "coinsurance": 0.25
+    }
+  ],
+  "slots": [
+    {
+      "id": "S0001",
+      "clinic_id": "C01",
+      "service": "primary_care",
+      "start": "2027-01-11T09:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0002",
+      "clinic_id": "C01",
+      "service": "dental_exam",
+      "start": "2027-01-11T13:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0003",
+      "clinic_id": "C01",
+      "service": "dental_exam",
+      "start": "2027-01-11T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0004",
+      "clinic_id": "C01",
+      "service": "dental_exam",
+      "start": "2027-01-12T10:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0005",
+      "clinic_id": "C01",
+      "service": "primary_care",
+      "start": "2027-01-12T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0006",
+      "clinic_id": "C01",
+      "service": "primary_care",
+      "start": "2027-01-12T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0007",
+      "clinic_id": "C01",
+      "service": "primary_care",
+      "start": "2027-01-13T10:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0008",
+      "clinic_id": "C01",
+      "service": "dental_exam",
+      "start": "2027-01-13T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0009",
+      "clinic_id": "C01",
+      "service": "primary_care",
+      "start": "2027-01-13T14:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0010",
+      "clinic_id": "C01",
+      "service": "primary_care",
+      "start": "2027-01-14T09:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0011",
+      "clinic_id": "C01",
+      "service": "primary_care",
+      "start": "2027-01-14T13:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0012",
+      "clinic_id": "C01",
+      "service": "dental_exam",
+      "start": "2027-01-14T14:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0013",
+      "clinic_id": "C01",
+      "service": "dental_exam",
+      "start": "2027-01-15T09:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0014",
+      "clinic_id": "C01",
+      "service": "primary_care",
+      "start": "2027-01-15T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0015",
+      "clinic_id": "C01",
+      "service": "dental_exam",
+      "start": "2027-01-15T14:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0016",
+      "clinic_id": "C02",
+      "service": "primary_care",
+      "start": "2027-01-11T09:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0017",
+      "clinic_id": "C02",
+      "service": "physical_therapy",
+      "start": "2027-01-11T13:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0018",
+      "clinic_id": "C02",
+      "service": "primary_care",
+      "start": "2027-01-11T14:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0019",
+      "clinic_id": "C02",
+      "service": "physical_therapy",
+      "start": "2027-01-12T10:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0020",
+      "clinic_id": "C02",
+      "service": "primary_care",
+      "start": "2027-01-12T13:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0021",
+      "clinic_id": "C02",
+      "service": "physical_therapy",
+      "start": "2027-01-12T14:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0022",
+      "clinic_id": "C02",
+      "service": "primary_care",
+      "start": "2027-01-13T10:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0023",
+      "clinic_id": "C02",
+      "service": "physical_therapy",
+      "start": "2027-01-13T11:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0024",
+      "clinic_id": "C02",
+      "service": "physical_therapy",
+      "start": "2027-01-13T13:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0025",
+      "clinic_id": "C02",
+      "service": "primary_care",
+      "start": "2027-01-14T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0026",
+      "clinic_id": "C02",
+      "service": "primary_care",
+      "start": "2027-01-14T13:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0027",
+      "clinic_id": "C02",
+      "service": "primary_care",
+      "start": "2027-01-14T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0028",
+      "clinic_id": "C02",
+      "service": "primary_care",
+      "start": "2027-01-15T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0029",
+      "clinic_id": "C02",
+      "service": "physical_therapy",
+      "start": "2027-01-15T13:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0030",
+      "clinic_id": "C02",
+      "service": "physical_therapy",
+      "start": "2027-01-15T15:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0031",
+      "clinic_id": "C03",
+      "service": "physical_therapy",
+      "start": "2027-01-11T10:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0032",
+      "clinic_id": "C03",
+      "service": "physical_therapy",
+      "start": "2027-01-11T11:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0033",
+      "clinic_id": "C03",
+      "service": "physical_therapy",
+      "start": "2027-01-12T09:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0034",
+      "clinic_id": "C03",
+      "service": "physical_therapy",
+      "start": "2027-01-12T10:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0035",
+      "clinic_id": "C03",
+      "service": "dental_exam",
+      "start": "2027-01-13T10:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0036",
+      "clinic_id": "C03",
+      "service": "physical_therapy",
+      "start": "2027-01-13T11:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0037",
+      "clinic_id": "C03",
+      "service": "physical_therapy",
+      "start": "2027-01-14T11:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0038",
+      "clinic_id": "C03",
+      "service": "physical_therapy",
+      "start": "2027-01-14T13:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0039",
+      "clinic_id": "C03",
+      "service": "dental_exam",
+      "start": "2027-01-15T09:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0040",
+      "clinic_id": "C03",
+      "service": "physical_therapy",
+      "start": "2027-01-15T15:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0041",
+      "clinic_id": "C04",
+      "service": "physical_therapy",
+      "start": "2027-01-11T10:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0042",
+      "clinic_id": "C04",
+      "service": "physical_therapy",
+      "start": "2027-01-11T11:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0043",
+      "clinic_id": "C04",
+      "service": "physical_therapy",
+      "start": "2027-01-11T15:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0044",
+      "clinic_id": "C04",
+      "service": "physical_therapy",
+      "start": "2027-01-12T09:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0045",
+      "clinic_id": "C04",
+      "service": "primary_care",
+      "start": "2027-01-12T13:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0046",
+      "clinic_id": "C04",
+      "service": "dental_exam",
+      "start": "2027-01-12T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0047",
+      "clinic_id": "C04",
+      "service": "physical_therapy",
+      "start": "2027-01-13T09:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0048",
+      "clinic_id": "C04",
+      "service": "primary_care",
+      "start": "2027-01-13T14:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0049",
+      "clinic_id": "C04",
+      "service": "primary_care",
+      "start": "2027-01-13T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0050",
+      "clinic_id": "C04",
+      "service": "dental_exam",
+      "start": "2027-01-14T09:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0051",
+      "clinic_id": "C04",
+      "service": "primary_care",
+      "start": "2027-01-14T10:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0052",
+      "clinic_id": "C04",
+      "service": "dental_exam",
+      "start": "2027-01-14T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0053",
+      "clinic_id": "C04",
+      "service": "physical_therapy",
+      "start": "2027-01-15T10:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0054",
+      "clinic_id": "C04",
+      "service": "dental_exam",
+      "start": "2027-01-15T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0055",
+      "clinic_id": "C04",
+      "service": "dental_exam",
+      "start": "2027-01-15T13:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0056",
+      "clinic_id": "C05",
+      "service": "dental_exam",
+      "start": "2027-01-11T13:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0057",
+      "clinic_id": "C05",
+      "service": "primary_care",
+      "start": "2027-01-11T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0058",
+      "clinic_id": "C05",
+      "service": "primary_care",
+      "start": "2027-01-12T09:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0059",
+      "clinic_id": "C05",
+      "service": "dental_exam",
+      "start": "2027-01-12T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0060",
+      "clinic_id": "C05",
+      "service": "dental_exam",
+      "start": "2027-01-13T10:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0061",
+      "clinic_id": "C05",
+      "service": "dental_exam",
+      "start": "2027-01-13T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0062",
+      "clinic_id": "C05",
+      "service": "dental_exam",
+      "start": "2027-01-14T14:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0063",
+      "clinic_id": "C05",
+      "service": "dental_exam",
+      "start": "2027-01-14T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0064",
+      "clinic_id": "C05",
+      "service": "primary_care",
+      "start": "2027-01-15T09:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0065",
+      "clinic_id": "C05",
+      "service": "primary_care",
+      "start": "2027-01-15T14:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0066",
+      "clinic_id": "C06",
+      "service": "physical_therapy",
+      "start": "2027-01-11T09:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0067",
+      "clinic_id": "C06",
+      "service": "physical_therapy",
+      "start": "2027-01-11T11:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0068",
+      "clinic_id": "C06",
+      "service": "physical_therapy",
+      "start": "2027-01-11T15:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0069",
+      "clinic_id": "C06",
+      "service": "physical_therapy",
+      "start": "2027-01-12T11:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0070",
+      "clinic_id": "C06",
+      "service": "physical_therapy",
+      "start": "2027-01-12T13:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0071",
+      "clinic_id": "C06",
+      "service": "physical_therapy",
+      "start": "2027-01-12T15:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0072",
+      "clinic_id": "C06",
+      "service": "physical_therapy",
+      "start": "2027-01-13T11:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0073",
+      "clinic_id": "C06",
+      "service": "primary_care",
+      "start": "2027-01-13T13:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0074",
+      "clinic_id": "C06",
+      "service": "primary_care",
+      "start": "2027-01-13T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0075",
+      "clinic_id": "C06",
+      "service": "primary_care",
+      "start": "2027-01-14T09:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0076",
+      "clinic_id": "C06",
+      "service": "primary_care",
+      "start": "2027-01-14T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0077",
+      "clinic_id": "C06",
+      "service": "physical_therapy",
+      "start": "2027-01-14T15:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0078",
+      "clinic_id": "C06",
+      "service": "primary_care",
+      "start": "2027-01-15T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0079",
+      "clinic_id": "C06",
+      "service": "primary_care",
+      "start": "2027-01-15T13:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0080",
+      "clinic_id": "C06",
+      "service": "primary_care",
+      "start": "2027-01-15T14:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0081",
+      "clinic_id": "C07",
+      "service": "physical_therapy",
+      "start": "2027-01-11T09:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0082",
+      "clinic_id": "C07",
+      "service": "dental_exam",
+      "start": "2027-01-11T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0083",
+      "clinic_id": "C07",
+      "service": "primary_care",
+      "start": "2027-01-11T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0084",
+      "clinic_id": "C07",
+      "service": "physical_therapy",
+      "start": "2027-01-12T10:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0085",
+      "clinic_id": "C07",
+      "service": "dental_exam",
+      "start": "2027-01-12T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0086",
+      "clinic_id": "C07",
+      "service": "physical_therapy",
+      "start": "2027-01-12T14:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0087",
+      "clinic_id": "C07",
+      "service": "primary_care",
+      "start": "2027-01-13T10:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0088",
+      "clinic_id": "C07",
+      "service": "primary_care",
+      "start": "2027-01-13T14:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0089",
+      "clinic_id": "C07",
+      "service": "physical_therapy",
+      "start": "2027-01-13T15:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0090",
+      "clinic_id": "C07",
+      "service": "physical_therapy",
+      "start": "2027-01-14T09:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0091",
+      "clinic_id": "C07",
+      "service": "physical_therapy",
+      "start": "2027-01-14T11:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0092",
+      "clinic_id": "C07",
+      "service": "primary_care",
+      "start": "2027-01-14T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0093",
+      "clinic_id": "C07",
+      "service": "dental_exam",
+      "start": "2027-01-15T10:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0094",
+      "clinic_id": "C07",
+      "service": "dental_exam",
+      "start": "2027-01-15T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0095",
+      "clinic_id": "C07",
+      "service": "physical_therapy",
+      "start": "2027-01-15T14:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0096",
+      "clinic_id": "C08",
+      "service": "primary_care",
+      "start": "2027-01-11T09:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0097",
+      "clinic_id": "C08",
+      "service": "dental_exam",
+      "start": "2027-01-11T10:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0098",
+      "clinic_id": "C08",
+      "service": "dental_exam",
+      "start": "2027-01-11T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0099",
+      "clinic_id": "C08",
+      "service": "primary_care",
+      "start": "2027-01-12T10:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0100",
+      "clinic_id": "C08",
+      "service": "dental_exam",
+      "start": "2027-01-12T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0101",
+      "clinic_id": "C08",
+      "service": "dental_exam",
+      "start": "2027-01-12T13:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0102",
+      "clinic_id": "C08",
+      "service": "dental_exam",
+      "start": "2027-01-13T09:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0103",
+      "clinic_id": "C08",
+      "service": "primary_care",
+      "start": "2027-01-13T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0104",
+      "clinic_id": "C08",
+      "service": "dental_exam",
+      "start": "2027-01-13T13:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0105",
+      "clinic_id": "C08",
+      "service": "dental_exam",
+      "start": "2027-01-14T10:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0106",
+      "clinic_id": "C08",
+      "service": "dental_exam",
+      "start": "2027-01-14T13:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0107",
+      "clinic_id": "C08",
+      "service": "dental_exam",
+      "start": "2027-01-14T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0108",
+      "clinic_id": "C08",
+      "service": "primary_care",
+      "start": "2027-01-15T13:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0109",
+      "clinic_id": "C08",
+      "service": "primary_care",
+      "start": "2027-01-15T14:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0110",
+      "clinic_id": "C08",
+      "service": "dental_exam",
+      "start": "2027-01-15T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0111",
+      "clinic_id": "C09",
+      "service": "primary_care",
+      "start": "2027-01-11T10:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0112",
+      "clinic_id": "C09",
+      "service": "primary_care",
+      "start": "2027-01-11T15:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0113",
+      "clinic_id": "C09",
+      "service": "primary_care",
+      "start": "2027-01-12T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0114",
+      "clinic_id": "C09",
+      "service": "physical_therapy",
+      "start": "2027-01-12T15:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0115",
+      "clinic_id": "C09",
+      "service": "physical_therapy",
+      "start": "2027-01-13T14:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0116",
+      "clinic_id": "C09",
+      "service": "physical_therapy",
+      "start": "2027-01-13T15:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0117",
+      "clinic_id": "C09",
+      "service": "primary_care",
+      "start": "2027-01-14T11:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0118",
+      "clinic_id": "C09",
+      "service": "physical_therapy",
+      "start": "2027-01-14T15:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0119",
+      "clinic_id": "C09",
+      "service": "physical_therapy",
+      "start": "2027-01-15T11:00",
+      "duration_minutes": 60,
+      "capacity": 1,
+      "booked": 0
+    },
+    {
+      "id": "S0120",
+      "clinic_id": "C09",
+      "service": "primary_care",
+      "start": "2027-01-15T14:00",
+      "duration_minutes": 45,
+      "capacity": 1,
+      "booked": 0
+    }
+  ],
+  "patients": [
+    {
+      "id": "P001",
+      "start_town": "Maple Hollow",
+      "plan_id": "PLAN_B",
+      "requested_service": "primary_care",
+      "budget": 280,
+      "urgency": 3,
+      "deductible_remaining": 550,
+      "earliest_departure": "2027-01-11T08:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-11T08:00",
+          "end": "2027-01-11T16:00"
+        }
+      ]
+    },
+    {
+      "id": "P002",
+      "start_town": "Oak Ridge",
+      "plan_id": "PLAN_B",
+      "requested_service": "dental_exam",
+      "budget": 60,
+      "urgency": 5,
+      "deductible_remaining": 950,
+      "earliest_departure": "2027-01-12T09:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-12T09:00",
+          "end": "2027-01-12T17:00"
+        }
+      ]
+    },
+    {
+      "id": "P003",
+      "start_town": "Holly Springs",
+      "plan_id": "PLAN_C",
+      "requested_service": "physical_therapy",
+      "budget": 120,
+      "urgency": 3,
+      "deductible_remaining": 250,
+      "earliest_departure": "2027-01-13T10:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-13T10:00",
+          "end": "2027-01-13T16:00"
+        }
+      ]
+    },
+    {
+      "id": "P004",
+      "start_town": "Walnut Springs",
+      "plan_id": "PLAN_B",
+      "requested_service": "primary_care",
+      "budget": 120,
+      "urgency": 2,
+      "deductible_remaining": 250,
+      "earliest_departure": "2027-01-14T08:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-14T08:00",
+          "end": "2027-01-14T17:00"
+        }
+      ]
+    },
+    {
+      "id": "P005",
+      "start_town": "Rowan Ford",
+      "plan_id": "PLAN_C",
+      "requested_service": "dental_exam",
+      "budget": 100,
+      "urgency": 2,
+      "deductible_remaining": 100,
+      "earliest_departure": "2027-01-15T09:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-15T09:00",
+          "end": "2027-01-15T16:00"
+        }
+      ]
+    },
+    {
+      "id": "P006",
+      "start_town": "Sycamore Heights",
+      "plan_id": "PLAN_A",
+      "requested_service": "physical_therapy",
+      "budget": 160,
+      "urgency": 3,
+      "deductible_remaining": 400,
+      "earliest_departure": "2027-01-11T10:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-11T10:00",
+          "end": "2027-01-11T17:00"
+        }
+      ]
+    },
+    {
+      "id": "P007",
+      "start_town": "Chestnut Run",
+      "plan_id": "PLAN_B",
+      "requested_service": "primary_care",
+      "budget": 60,
+      "urgency": 5,
+      "deductible_remaining": 50,
+      "earliest_departure": "2027-01-12T08:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-12T08:00",
+          "end": "2027-01-12T16:00"
+        }
+      ]
+    },
+    {
+      "id": "P008",
+      "start_town": "Aspen Cove",
+      "plan_id": "PLAN_B",
+      "requested_service": "dental_exam",
+      "budget": 180,
+      "urgency": 2,
+      "deductible_remaining": 300,
+      "earliest_departure": "2027-01-13T09:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-13T09:00",
+          "end": "2027-01-13T17:00"
+        }
+      ]
+    },
+    {
+      "id": "P009",
+      "start_town": "Maple Hollow",
+      "plan_id": "PLAN_B",
+      "requested_service": "physical_therapy",
+      "budget": 140,
+      "urgency": 4,
+      "deductible_remaining": 600,
+      "earliest_departure": "2027-01-14T10:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-14T10:00",
+          "end": "2027-01-14T16:00"
+        }
+      ]
+    },
+    {
+      "id": "P010",
+      "start_town": "Oak Ridge",
+      "plan_id": "PLAN_B",
+      "requested_service": "primary_care",
+      "budget": 60,
+      "urgency": 4,
+      "deductible_remaining": 850,
+      "earliest_departure": "2027-01-15T08:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-15T08:00",
+          "end": "2027-01-15T17:00"
+        }
+      ]
+    },
+    {
+      "id": "P011",
+      "start_town": "Holly Springs",
+      "plan_id": "PLAN_B",
+      "requested_service": "dental_exam",
+      "budget": 300,
+      "urgency": 5,
+      "deductible_remaining": 200,
+      "earliest_departure": "2027-01-11T09:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-11T09:00",
+          "end": "2027-01-11T16:00"
+        }
+      ]
+    },
+    {
+      "id": "P012",
+      "start_town": "Walnut Springs",
+      "plan_id": "PLAN_A",
+      "requested_service": "physical_therapy",
+      "budget": 100,
+      "urgency": 4,
+      "deductible_remaining": 200,
+      "earliest_departure": "2027-01-12T10:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-12T10:00",
+          "end": "2027-01-12T17:00"
+        }
+      ]
+    },
+    {
+      "id": "P013",
+      "start_town": "Rowan Ford",
+      "plan_id": "PLAN_C",
+      "requested_service": "primary_care",
+      "budget": 120,
+      "urgency": 1,
+      "deductible_remaining": 150,
+      "earliest_departure": "2027-01-13T08:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-13T08:00",
+          "end": "2027-01-13T16:00"
+        }
+      ]
+    },
+    {
+      "id": "P014",
+      "start_town": "Sycamore Heights",
+      "plan_id": "PLAN_C",
+      "requested_service": "dental_exam",
+      "budget": 200,
+      "urgency": 5,
+      "deductible_remaining": 0,
+      "earliest_departure": "2027-01-14T09:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-14T09:00",
+          "end": "2027-01-14T17:00"
+        }
+      ]
+    },
+    {
+      "id": "P015",
+      "start_town": "Chestnut Run",
+      "plan_id": "PLAN_A",
+      "requested_service": "physical_therapy",
+      "budget": 280,
+      "urgency": 2,
+      "deductible_remaining": 300,
+      "earliest_departure": "2027-01-15T10:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-15T10:00",
+          "end": "2027-01-15T16:00"
+        }
+      ]
+    },
+    {
+      "id": "P016",
+      "start_town": "Aspen Cove",
+      "plan_id": "PLAN_A",
+      "requested_service": "primary_care",
+      "budget": 240,
+      "urgency": 2,
+      "deductible_remaining": 300,
+      "earliest_departure": "2027-01-11T08:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-11T08:00",
+          "end": "2027-01-11T17:00"
+        }
+      ]
+    },
+    {
+      "id": "P017",
+      "start_town": "Maple Hollow",
+      "plan_id": "PLAN_C",
+      "requested_service": "dental_exam",
+      "budget": 160,
+      "urgency": 1,
+      "deductible_remaining": 250,
+      "earliest_departure": "2027-01-12T09:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-12T09:00",
+          "end": "2027-01-12T16:00"
+        }
+      ]
+    },
+    {
+      "id": "P018",
+      "start_town": "Oak Ridge",
+      "plan_id": "PLAN_A",
+      "requested_service": "physical_therapy",
+      "budget": 300,
+      "urgency": 1,
+      "deductible_remaining": 0,
+      "earliest_departure": "2027-01-13T10:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-13T10:00",
+          "end": "2027-01-13T17:00"
+        }
+      ]
+    },
+    {
+      "id": "P019",
+      "start_town": "Holly Springs",
+      "plan_id": "PLAN_A",
+      "requested_service": "primary_care",
+      "budget": 180,
+      "urgency": 1,
+      "deductible_remaining": 450,
+      "earliest_departure": "2027-01-14T08:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-14T08:00",
+          "end": "2027-01-14T16:00"
+        }
+      ]
+    },
+    {
+      "id": "P020",
+      "start_town": "Walnut Springs",
+      "plan_id": "PLAN_A",
+      "requested_service": "dental_exam",
+      "budget": 120,
+      "urgency": 4,
+      "deductible_remaining": 500,
+      "earliest_departure": "2027-01-15T09:00",
+      "availability_windows": [
+        {
+          "start": "2027-01-15T09:00",
+          "end": "2027-01-15T17:00"
+        }
+      ]
+    }
+  ]
+}
