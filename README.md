@@ -16,7 +16,7 @@ among many patients at once, giving priority to urgent cases.
 | Member | Algorithms | Shared duty | Main files |
 |---|---|---|---|
 | **Jason Baffour** | Routing and slot search: Dijkstra on the county road graph (BFS hop-count baseline), earliest feasible appointment slot | The fictional dataset and its generator | `healthcare_routing.py`, `healthcare_data.py`, `healthcare_analysis.py`, `healthcare_dataset.json` |
-| **Kim Tram-Phan** | Cost estimation and ranking: out-of-pocket cost model, weighted top-k clinic ranking (cost-only and distance-only baselines) | Streamlit UI and the demo video | `healthcare_cost.py`, `app.py` |
+| **Kim Tran-Pham** | Cost estimation and ranking: out-of-pocket cost model, weighted top-k clinic ranking (cost-only and distance-only baselines) | Streamlit UI and the demo video | `healthcare_cost.py`, `app.py` |
 | **Eddie Heller** | Batch appointment allocation: capacitated Gale-Shapley (first-come-first-served baseline) | GitHub repo, README and integrating the modules | `healthcare_allocation.py`, `app.py` (batch tab) |
 
 Each member wrote the unit tests for their own algorithms in `test/`,
