@@ -1,4 +1,4 @@
-# Kim Tram-Phan, Eddie Heller
+# Kim Tran-Pham, Eddie Heller
 # Healthcare Provider Finder - Member 2
 # Streamlit demonstration UI for Healthcare Provider Finder.
 
