@@ -1,4 +1,4 @@
-# Kim Tram-Phan
+# Kim Tran-Pham
 # Healthcare Provider Finder - Member 2
 # Insurance cost estimates and weighted top-k clinic recommendations.
 
