@@ -1,4 +1,4 @@
-# Kim Tram-Phan
+# Kim Tran-Pham
 # Healthcare Provider Finder - Member 2
 # Checks for Kim's insurance cost estimation and clinic ranking.
 
