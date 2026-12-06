@@ -18,6 +18,12 @@ Videos: Demonstrate the usage and functionality of your application (1–2 minut
 
 [Watch the Application Demonstration Video](https://1drv.ms/f/c/5e8cad9126f3c715/IgAvZgYyDy65QryJHDJyMTOPASZ_YyYhExkfrr7KWgpdQ1w?e=2sln9f)
 
+## Live Application (Web Hosting)
+
+Healthcare Provider Finder is deployed using Streamlit Community Cloud. Users can access the application directly through the following link without installing or running the program locally.
+
+**Live Application:** https://cmpsc463project2.streamlit.app
+
 ## Team and responsibilities
 
 | Member | Algorithms | Shared duty | Main files |
