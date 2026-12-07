@@ -42,7 +42,7 @@ including the hand-worked toy examples used in the report.
 | 1. Description, 2. Significance | All, with Kim editing |
 | 3. Code structure | Eddie |
 | 4. Algorithms, 5. Verification | Each member for their own algorithms (toy example + unit test) |
-| 6. Results and analysis | Each member for their own algorithms; Jason compiles it and writes the operational implications |
+| 6. Results and analysis | Each member writes and compiles their own algorithm results and analysis, including the operational implications. |
 | 7. Conclusions | Eddie |
 | 8. AI usage | Each member logs their own use; Kim compiles it |
 
