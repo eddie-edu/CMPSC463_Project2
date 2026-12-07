@@ -15,20 +15,12 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 
 from healthcare_allocation import (
+    TOY_ARRIVAL, TOY_CAPACITY, TOY_PREFS, TOY_PRIORITY,
     allocation_metrics, blocking_pairs, build_allocation_problem,
     build_surge_scenario, first_come_first_served, gale_shapley_capacitated,
     run_batch
 )
 from healthcare_cost import slot_fits
-
-# Hand-worked toy example (report section 5).
-# Slot A has 2 places and slot B has 1. Both clinics rank patients by
-# urgency: P1 (5) > P4 (4) > P3 (2) > P2 (1). Everyone prefers A to B,
-# except P4, who can only reach A.
-TOY_PREFS = {"P1": ["A", "B"], "P2": ["A", "B"], "P3": ["A", "B"], "P4": ["A"]}
-TOY_ORDER = {"P1": 0, "P4": 1, "P3": 2, "P2": 3}
-TOY_PRIORITY = {"A": dict(TOY_ORDER), "B": {p: TOY_ORDER[p] for p in ("P1", "P2", "P3")}}
-TOY_CAPACITY = {"A": 2, "B": 1}
 
 
 def serial_dictatorship(preferences, order, capacity):
@@ -65,7 +57,7 @@ class TestToyExample(unittest.TestCase):
     def test_fcfs_by_hand(self):
         # Arrival P2, P3, P1, P4: the two least urgent fill A, P1 settles for
         # B, and the urgent P4 is left with nothing.
-        matching = first_come_first_served(TOY_PREFS, TOY_CAPACITY, ["P2", "P3", "P1", "P4"])
+        matching = first_come_first_served(TOY_PREFS, TOY_CAPACITY, TOY_ARRIVAL)
         self.assertEqual(matching, {"P2": "A", "P3": "A", "P1": "B", "P4": None})
         self.assertEqual(
             sorted(blocking_pairs(matching, TOY_PREFS, TOY_PRIORITY, TOY_CAPACITY)),

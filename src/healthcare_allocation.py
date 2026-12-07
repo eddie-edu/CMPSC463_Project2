@@ -18,6 +18,7 @@ import copy
 import heapq
 import json
 import random
+import sys
 from collections import deque
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -79,7 +80,7 @@ def build_allocation_problem(data, max_miles=40, weights=DEFAULT_WEIGHTS,
 # Algorithms
 # --------------------------------------------------------------------------
 
-def gale_shapley_capacitated(preferences, priority, capacity):
+def gale_shapley_capacitated(preferences, priority, capacity, trace=None):
     # Patient-proposing deferred acceptance with slot capacities.
     #
     # Input:  preferences {patient: [slot, ...]} best first,
@@ -97,6 +98,14 @@ def gale_shapley_capacitated(preferences, priority, capacity):
     # most L proposals (L = total preference-list length <= P * S). Each one
     # costs O(log c) heap work for slot capacity c: O(L log c) in total,
     # which is O(P * S) when every slot has capacity 1.
+    #
+    # If `trace` is a list, one (proposal, result, holds) row is appended per
+    # step so the run can be printed and compared with a hand trace.
+
+    def log(proposal, result):
+        if trace is not None:
+            holds = {s: [p for _, p in sorted(held[s], reverse=True)] for s in held}
+            trace.append((proposal, result, holds))
 
     next_choice = {p: 0 for p in preferences}
     held = {s: [] for s in capacity}  # slot -> heap of (-rank, patient)
@@ -106,6 +115,7 @@ def gale_shapley_capacitated(preferences, priority, capacity):
     while free:
         patient = free.popleft()
         if next_choice[patient] >= len(preferences[patient]):
+            log(patient, "list used up, stays unmatched")
             continue  # list exhausted: patient stays unmatched
         slot = preferences[patient][next_choice[patient]]
         next_choice[patient] += 1
@@ -115,24 +125,29 @@ def gale_shapley_capacitated(preferences, priority, capacity):
         if len(heap) < capacity[slot]:
             heapq.heappush(heap, (-rank, patient))
             matching[patient] = slot
+            log(patient + " -> " + slot, slot + " has room")
         elif heap and -heap[0][0] > rank:
             # Slot is full but prefers this patient to its worst held one.
             _, bumped = heapq.heapreplace(heap, (-rank, patient))
             matching[patient] = slot
             matching[bumped] = None
             free.append(bumped)
+            log(patient + " -> " + slot, "%s is full, prefers %s, bumps %s" % (slot, patient, bumped))
         else:
             free.append(patient)  # rejected: try the next slot
+            log(patient + " -> " + slot, slot + " is full, rejects " + patient)
     return matching
 
 
-def first_come_first_served(preferences, capacity, arrival_order):
+def first_come_first_served(preferences, capacity, arrival_order, trace=None):
     # Baseline: patients arrive one at a time and book their best slot that
     # still has room. Ignores urgency entirely.
     #
     # Input:  preferences, capacity, and the order patients arrive in.
     # Output: matching {patient: slot or None}.
     # Time:   O(L), one pass over each preference list at most.
+    # If `trace` is a list, one (patient, booked, places left) row is
+    # appended per arrival.
 
     load = {s: 0 for s in capacity}
     matching = {p: None for p in preferences}
@@ -142,6 +157,9 @@ def first_come_first_served(preferences, capacity, arrival_order):
                 load[slot] += 1
                 matching[patient] = slot
                 break
+        if trace is not None:
+            left = {s: capacity[s] - load[s] for s in capacity}
+            trace.append((patient, matching[patient] or "nothing", left))
     return matching
 
 
@@ -233,6 +251,44 @@ def run_batch(data, max_miles=40, weights=DEFAULT_WEIGHTS, seed=0):
 
 
 # --------------------------------------------------------------------------
+# Hand-worked toy example (report section 5)
+# --------------------------------------------------------------------------
+
+# Slot A has 2 places and slot B has 1. Both clinics rank patients by
+# urgency: P1 (5) > P4 (4) > P3 (2) > P2 (1). Everyone prefers A to B,
+# except P4, who can only reach A. The unit tests use the same example.
+TOY_PREFS = {"P1": ["A", "B"], "P2": ["A", "B"], "P3": ["A", "B"], "P4": ["A"]}
+TOY_ORDER = {"P1": 0, "P4": 1, "P3": 2, "P2": 3}
+TOY_PRIORITY = {"A": dict(TOY_ORDER), "B": {p: TOY_ORDER[p] for p in ("P1", "P2", "P3")}}
+TOY_CAPACITY = {"A": 2, "B": 1}
+TOY_ARRIVAL = ["P2", "P3", "P1", "P4"]
+
+
+def print_toy_example():
+    # Print both algorithms' step-by-step runs on the toy example, in the
+    # same layout as the hand traces in the report.
+    trace = []
+    gs = gale_shapley_capacitated(TOY_PREFS, TOY_PRIORITY, TOY_CAPACITY, trace)
+    print("GALE-SHAPLEY on the toy example (A: 2 places, B: 1 place)")
+    print("{:<6}{:<10}{:<34}{:<10}{}".format("step", "proposal", "result", "A holds", "B holds"))
+    for step, (proposal, result, holds) in enumerate(trace, 1):
+        print("{:<6}{:<10}{:<34}{:<10}{}".format(step, proposal, result,
+                                                  ", ".join(holds["A"]), ", ".join(holds["B"])))
+    print("matching:", gs)
+    print("blocking pairs:", blocking_pairs(gs, TOY_PREFS, TOY_PRIORITY, TOY_CAPACITY))
+
+    trace = []
+    fcfs = first_come_first_served(TOY_PREFS, TOY_CAPACITY, TOY_ARRIVAL, trace)
+    print()
+    print("FCFS on the toy example, arrival order " + ", ".join(TOY_ARRIVAL))
+    print("{:<9}{:<9}{:<9}{:<8}{}".format("arrival", "patient", "books", "A left", "B left"))
+    for step, (patient, booked, left) in enumerate(trace, 1):
+        print("{:<9}{:<9}{:<9}{:<8}{}".format(step, patient, booked, left["A"], left["B"]))
+    print("matching:", fcfs)
+    print("blocking pairs:", blocking_pairs(fcfs, TOY_PREFS, TOY_PRIORITY, TOY_CAPACITY))
+
+
+# --------------------------------------------------------------------------
 # Demand-surge scenario
 # --------------------------------------------------------------------------
 
@@ -271,6 +327,9 @@ def build_surge_scenario(data, n_patients=60, seed=7, day="2027-01-11"):
 
 
 def main():
+    if sys.argv[1:] == ["toy"]:
+        print_toy_example()
+        return
     dataset = Path(__file__).with_name("healthcare_dataset.json")
     data = json.loads(dataset.read_text(encoding="utf-8"))
     surge = build_surge_scenario(data, n_patients=60, seed=7)

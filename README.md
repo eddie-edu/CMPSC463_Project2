@@ -24,6 +24,10 @@ Healthcare Provider Finder is deployed using Streamlit Community Cloud. Users ca
 
 **Live Application:** https://cmpsc463project2.streamlit.app
 
+## Project Report
+
+[Read the project report (Google Docs)](https://docs.google.com/document/d/143b8IgeSc0z_MiVZvFFO1CxZk5vaKbzGDyEZvESQpnA/edit?usp=sharing)
+
 ## Team and responsibilities
 
 | Member | Algorithms | Shared duty | Main files |
@@ -119,6 +123,7 @@ python src/healthcare_routing.py      # Dijkstra vs. BFS for each clinic
 python src/healthcare_analysis.py     # appointment baseline comparison
 python src/healthcare_cost.py         # cost and ranking for one patient
 python src/healthcare_allocation.py   # Gale-Shapley vs. FCFS on the surge scenario
+python src/healthcare_allocation.py toy   # step-by-step runs on the report's toy example
 ```
 
 `python src/healthcare_data.py` regenerates `healthcare_dataset.json` from a
